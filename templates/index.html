@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -28,21 +27,22 @@
 
         <form action="/recommend" method="POST">
 
-            <select
+            <input
+                type="text"
                 name="book_name"
-                class="form-select">
+                class="form-control"
+                list="book-list"
+                placeholder="Type or select a book name..."
+                required>
 
+            <datalist id="book-list">
                 {% for book in books %}
-
                 <option value="{{ book.title }}">
-                    {{ book.title }}
-                </option>
-
                 {% endfor %}
-
-            </select>
+            </datalist>
 
             <button
+                type="submit"
                 class="btn btn-primary w-100 mt-3">
 
                 Recommend Books
@@ -68,7 +68,8 @@
                 <img
                     src="{{ book.image }}"
                     class="card-img-top"
-                    height="300">
+                    height="300"
+                    style="object-fit: cover;">
 
                 <div class="card-body">
 

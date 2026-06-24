@@ -1,12 +1,9 @@
-
 from flask import Flask, render_template, request
 import numpy as np
-import pandas as pd
 import joblib
 
 app = Flask(__name__)
 
-# Load Models
 popular_df = joblib.load("popular.pkl")
 pt = joblib.load("pt.pkl")
 similarity_scores = joblib.load("similarity_scores.pkl")
@@ -18,13 +15,11 @@ def index():
 
     popular_books = []
 
-    top_books = popular_df.head(20)
+    top_books = popular_df['Book-Title'].head(20).values
 
-    for book_title in top_books['Book-Title'].values:
+    for book_title in top_books:
 
-        temp_df = books[
-            books['Book-Title'] == book_title
-        ]
+        temp_df = books[books['Book-Title'] == book_title]
 
         if len(temp_df) > 0:
 
@@ -38,6 +33,7 @@ def index():
         'index.html',
         books=popular_books
     )
+
 
 @app.route('/recommend', methods=['POST'])
 def recommend():
@@ -58,9 +54,7 @@ def recommend():
 
         for i in similar_items:
 
-            temp_df = books[
-                books['Book-Title'] == pt.index[i[0]]
-            ]
+            temp_df = books[books['Book-Title'] == pt.index[i[0]]]
 
             recommendations.append({
                 "title": temp_df['Book-Title'].values[0],
@@ -83,7 +77,7 @@ def recommend():
             recommendations=[],
             book_name=book_name
         )
-    
+
 
 if __name__ == '__main__':
     app.run(debug=True)
