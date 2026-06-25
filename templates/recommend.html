@@ -22,7 +22,11 @@
     <h2 class="text-center mb-4">
         Recommended Books
     </h2>
-
+    {% if message %}
+    <div class="alert alert-warning text-center">
+        {{ message }}
+    </div>
+    {% endif %}
     <div class="text-center mb-4">
         <h4>You Selected:</h4>
         <p class="text-primary">{{ book_name }}</p>

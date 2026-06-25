@@ -36,8 +36,8 @@
                 required>
 
             <datalist id="book-list">
-                {% for book in books %}
-                <option value="{{ book.title }}">
+                {% for book in book_list %}
+                <option value="{{ book }}">
                 {% endfor %}
             </datalist>
 
